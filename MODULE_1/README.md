@@ -236,6 +236,16 @@ int main() {
     return 0;
 }
 ```
+Compiled and run on Spike:
+
+```bash
+riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o range.o range.c
+spike pk range.o
+```
+
+![64-bit signed limits](16_signed_64bit_limits.png)
+
+This gives the full 64-bit range: 9223372036854775807 to -9223372036854775808.
 
 ---
 
