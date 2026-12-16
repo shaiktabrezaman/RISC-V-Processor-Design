@@ -68,7 +68,7 @@ RISC-V has 32 integer registers. The width of each is called **XLEN**: 32 bits i
 - **Callee-saved:** if the called function changes these, it must restore them before returning.
 - The first eight integer arguments go in `a0` to `a7`. Further arguments go on the stack.
 
-  ![ABI register table](images/11_abi_register_table.png)
+  ![ABI register table](11_abi_register_table.png)
 
 *Class slide: ABI register names and usage. Note: `t3-t6` are caller-saved; the slide shows "Callee".*
 
@@ -156,9 +156,9 @@ Since the core is 32-bit, the program is built with `-march=rv32im -mabi=ilp32`.
 
 `main()` in C calls `load()`, written in assembly, to add the numbers from 1 to 9.
 
-![C program](images/01_c_program.png)
+![C program](01_c_program.png)
 
-![Assembly function](images/02_load_asm.png)
+![Assembly function](02_load_asm.png)
 
 | Register | Use in `load` |
 |---|---|
@@ -177,7 +177,7 @@ spike pk 1to9_custom.o
 
 Output: the sum is **45**.
 
-![Compile and run](images/03_compile_run.png)
+![Compile and run](03_compile_run.png)
 
 ```bash
 riscv64-unknown-elf-objdump -d 1to9_custom.o | less
@@ -185,7 +185,7 @@ riscv64-unknown-elf-objdump -d 1to9_custom.o | less
 
 The disassembly of `main` shows `a0 = 0` and `a1 = 10` being set, followed by `jal ra, <load>`. The result returned in `a0` is moved to `a2` for `printf`.
 
-![Disassembly](images/04_disassembly.png)
+![Disassembly](04_disassembly.png)
 
 ### Lab 2: Run the program on PicoRV32
 
@@ -194,11 +194,11 @@ cd riscv_workshop_collaterals/labs
 ls -ltr
 ```
 
-![Lab files](images/05_lab_files.png)
+![Lab files](05_lab_files.png)
 
 The script `rv32im.sh` compiles the code, creates the HEX files and runs the simulation.
 
-![Script](images/06_rv32im_script.png)
+![Script](06_rv32im_script.png)
 
 ```bash
 chmod 777 rv32im.sh
@@ -214,19 +214,19 @@ The value of `count` was changed between runs:
 
 `TRAP` is printed when the core raises its trap signal, which here comes after the output, at the end of the run.
 
-![Simulation run 1](images/07_sim_sum2.png)
+![Simulation run 1](07_sim_sum2.png)
 
-![Simulation run 2](images/08_sim_sum3.png)
+![Simulation run 2](08_sim_sum3.png)
 
 ### Lab 3: Generated firmware files
 
 `firmware.hex` stores the program byte by byte. Lines starting with `@` give the load address.
 
-![firmware.hex](images/09_firmware_hex.png)
+![firmware.hex](09_firmware_hex.png)
 
 `firmware32.hex` holds the same program as 32-bit words, one per line, which the testbench loads into memory.
 
-![firmware32.hex](images/10_firmware32_hex.png)
+![firmware32.hex](10_firmware32_hex.png)
 
 ---
 
