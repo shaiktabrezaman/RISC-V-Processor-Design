@@ -1,4 +1,4 @@
-# Day 1: Introduction to RISC-V ISA and GNU Compiler Toolchain
+# Module 1: Introduction to RISC-V ISA and GNU Compiler Toolchain
 
 ## Contents
 1. [RISC-V basics](#1-risc-v-basics)
@@ -241,11 +241,11 @@ int main() {
 
 ## 6. Conclusion
 
-Day 1 introduced RISC-V and the path from a C program to hardware.
+Module 1 introduced RISC-V and the path from a C program to hardware.
 
 **Theory covered:**
-- ISA and microarchitecture, and how RISC differs from CISC
-- The RV64I base set, extensions and pseudo-instructions
+- ISA and microarchitecture
+- The RV64I base set and extensions 
 - Compiling, assembling and linking, and native versus cross compilation
 - 64-bit unsigned and signed numbers, two's complement and overflow
 
