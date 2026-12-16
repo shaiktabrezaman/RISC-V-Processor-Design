@@ -26,6 +26,8 @@ An **Instruction Set Architecture (ISA)** is the agreement between software and 
 
 RV64I has 32 integer registers (`x0` to `x31`), each 64 bits wide. `x0` always reads as zero.
 
+---
+
 ## 2. From a C program to hardware
 
 Applications run on top of system software (the operating system), which runs on hardware. To execute a C program, it has to be translated step by step:
@@ -39,6 +41,16 @@ The hardware that runs these instructions is designed separately:
 ```text
 RTL -> Synthesis -> Gate-level netlist -> Physical design -> Chip
 ```
+### What each stage does
+ 
+1. **Preprocessor:** takes `.c` file and gives source with headers and macros expanded.
+2. **Compiler:** takes expanded source and gives assembly (`.s`).
+3. **Assembler:** takes assembly and gives object file (`.o`) with machine code.
+4. **Linker:** takes object files and libraries and gives executable.
+ 
+The operating system handles input and output and manages memory. The compiler turns a statement such as `sum += i` into instructions of the target ISA, and the assembler turns those into binary.
+
+---
 
 ## 3. GNU toolchain and Spike
 
@@ -56,16 +68,40 @@ Compiler options used in the labs:
 - `-mabi=lp64` makes `long` and pointers 64 bits.
 - `-march=rv64i` targets the 64-bit base integer ISA.
 
+
+### Native and cross compilation
+ 
+A **native compiler** produces code for the machine it runs on. A **cross compiler** produces code for a different machine. Here the host computer cannot run RISC-V binaries directly, so Spike simulates a RISC-V processor.
+ 
+`objdump -d` converts machine code back to assembly. Each line shows the address, the 32-bit instruction in hex and the assembly instruction. Addresses go up in steps of 4 because each instruction here is 4 bytes.
+
+---
+ 
 ## 4. Number representation
-
+ 
 A byte is 8 bits, a word is 32 bits and a doubleword is 64 bits. In a doubleword, bit 0 is the least significant bit and bit 63 is the most significant.
-
+ 
 | Type | C type | Minimum | Maximum |
 |---|---|---|---|
 | Unsigned 64-bit | `unsigned long long int` | 0 | 2^64 - 1 = 18446744073709551615 |
 | Signed 64-bit | `long long int` | -2^63 = -9223372036854775808 | 2^63 - 1 = 9223372036854775807 |
-
+ 
 Signed numbers use **two's complement**: invert all the bits of the positive number and add 1. Bit 63 then indicates the sign, and the same adder works for addition and subtraction.
+ 
+### Why two's complement
+ 
+- There is only one representation of zero.
+- Addition and subtraction use the same hardware.
+- To get -5 in 8 bits: `00000101` is inverted to `11111010`, and adding 1 gives `11111011`.
+ 
+### Range for n bits
+ 
+- **Unsigned:** 0 to 2^n - 1 (8-bit: 0 to 255)
+- **Signed:** -2^(n-1) to 2^(n-1) - 1 (8-bit: -128 to 127)
+ 
+### Overflow
+ 
+Overflow happens when a result does not fit in the available bits. Unsigned arithmetic in C wraps around. Signed overflow is undefined behaviour, so its result cannot be relied on. `pow()` returns a `double`, which cannot hold every large 64-bit integer exactly, so `<limits.h>` is the safer way to get the limits.
 
 ---
 
@@ -205,4 +241,16 @@ int main() {
 
 ## 6. Conclusion
 
-Day 1 covered what an ISA is, the basics of RISC-V and the path from C code to machine instructions. In the labs, a program was compiled with both GCC and the RISC-V toolchain, its disassembly was compared at two optimisation levels, and it was debugged in Spike. The number labs showed how the data type and casting limit the values that can be stored.
+Day 1 introduced RISC-V and the path from a C program to hardware.
+
+**Theory covered:**
+- ISA and microarchitecture, and how RISC differs from CISC
+- The RV64I base set, extensions and pseudo-instructions
+- Compiling, assembling and linking, and native versus cross compilation
+- 64-bit unsigned and signed numbers, two's complement and overflow
+
+**Labs covered:**
+- Compiled and ran a sum of 1 to N program using GCC
+- Cross-compiled it for RISC-V and compared the `-O1` and `-Ofast` disassembly
+- Ran and debugged it in Spike by checking register values
+- Tested how powers, signs and type casting affect the values stored in unsigned and signed variables
