@@ -95,19 +95,19 @@ gcc sum1ton.c
 
 The program was written first with `n = 5`.
 
-![Source code](images/01_sum_code.png)
+![Source code](01_sum_code.png)
 
 Without `\n` in `printf`, the shell prompt appears on the same line as the output.
 
-![Output without newline](images/02_gcc_n5.png)
+![Output without newline](02_gcc_n5.png)
 
 After adding `\n`:
 
-![Output with newline](images/03_gcc_n5_newline.png)
+![Output with newline](03_gcc_n5_newline.png)
 
 With `n = 10000`, the sum is 50005000.
 
-![Output for n = 10000](images/04_gcc_n10000.png)
+![Output for n = 10000](04_gcc_n10000.png)
 
 ### Lab 2: Compile for RISC-V and check the disassembly
 
@@ -116,15 +116,15 @@ riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o sum1ton.o sum1ton.c
 riscv64-unknown-elf-objdump -d sum1ton.o | less
 ```
 
-![RISC-V compilation](images/05_riscv_compile.png)
+![RISC-V compilation](05_riscv_compile.png)
 
 With `-O1`, `main` has **15 instructions** and still contains a countdown loop (`addiw`, `bnez`).
 
-![Disassembly with O1](images/06_objdump_O1.png)
+![Disassembly with O1](06_objdump_O1.png)
 
 With `-Ofast`, `main` has **12 instructions** and the loop is removed. The compiler calculates 5050 itself (`0x1000 + 954` in register `a2`).
 
-![Disassembly with Ofast](images/07_objdump_Ofast.png)
+![Disassembly with Ofast](07_objdump_Ofast.png)
 
 ### Lab 3: Run and debug with Spike
 
@@ -133,7 +133,7 @@ spike pk sum1ton.o
 spike -d pk sum1ton.o
 ```
 
-![Spike output](images/08_spike_run.png)
+![Spike output](08_spike_run.png)
 
 Debugger commands used:
 
@@ -150,7 +150,7 @@ Pressing Enter executes one instruction.
 - `lui a0, 0x21` sets `a0` to `0x21000`.
 - `addi sp, sp, -16` moves `sp` from `0x3ffffffb50` to `0x3ffffffb40`, a change of 16 bytes.
 
-![Spike debugging](images/09_spike_debug.png)
+![Spike debugging](09_spike_debug.png)
 
 ### Lab 4: Unsigned numbers
 
@@ -158,9 +158,9 @@ Pressing Enter executes one instruction.
 unsigned long long int max = (unsigned long long int) (pow(2,64)-1);
 ```
 
-![Unsigned program](images/10_unsigned_code.png)
+![Unsigned program](10_unsigned_code.png)
 
-![Unsigned maximum](images/11_unsigned_max.png)
+![Unsigned maximum](11_unsigned_max.png)
 
 | Expression | Output | Reason |
 |---|---|---|
@@ -169,17 +169,17 @@ unsigned long long int max = (unsigned long long int) (pow(2,64)-1);
 | `pow(2,10)-1` | 1023 | Within range |
 | `pow(2,10) * -1` | 0 | Negative values cannot be stored as unsigned |
 
-![Changing the power](images/12_unsigned_pow.png)
+![Changing the power](12_unsigned_pow.png)
 
 Storing `pow(2,10) * -1` in a signed `long long int` gives -1024.
 
-![Negative values](images/13_negative.png)
+![Negative values](13_negative.png)
 
 ### Lab 5: Signed numbers
 
-![Signed program](images/14_signed_code.png)
+![Signed program](14_signed_code.png)
 
-![Signed outputs](images/15_signed_output.png)
+![Signed outputs](15_signed_output.png)
 
 | Code used | Maximum shown | Minimum shown |
 |---|---|---|
