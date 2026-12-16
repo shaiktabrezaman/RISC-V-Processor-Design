@@ -1,4 +1,4 @@
-# Day 2: Application Binary Interface and Basic Verification Flow
+# Module 2: Application Binary Interface and Basic Verification Flow
 
 ## Contents
 1. [Application Binary Interface](#1-application-binary-interface)
@@ -232,7 +232,7 @@ The value of `count` was changed between runs:
 
 ## 8. Conclusion
 
-Day 2 showed how software follows the ABI to use a RISC-V processor.
+Module 2 showed how software follows the ABI to use a RISC-V processor.
 
 **Theory covered:**
 - API, ABI and ISA, and the `lp64` and `ilp32` data models
