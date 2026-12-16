@@ -232,4 +232,17 @@ The value of `count` was changed between runs:
 
 ## 8. Conclusion
 
-Day 2 explained how the ABI lets separately written code work together through fixed register roles, memory rules and stack usage. In the labs, a C program called an assembly function, first on Spike and then on the PicoRV32 RTL core.
+Day 2 showed how software follows the ABI to use a RISC-V processor.
+
+**Theory covered:**
+- API, ABI and ISA, and the `lp64` and `ilp32` data models
+- The 32 registers, their ABI names and caller and callee saving
+- Byte addressing, little-endian order and load-store instructions
+- R, I and S instruction formats
+- Stack usage, function calls and the RTL verification flow
+
+**Labs covered:**
+- Called an assembly function from a C program to add numbers from 1 to 9
+- Ran it on Spike and checked the disassembly
+- Ran the program on the PicoRV32 core using `rv32im.sh`
+- Examined the generated `firmware.hex` and `firmware32.hex` files
