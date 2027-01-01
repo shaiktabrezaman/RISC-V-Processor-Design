@@ -1,6 +1,8 @@
 # Assignment – 2: Student-ID-Based Pipelined Arithmetic Using TL-Verilog
+
+**My Student ID:** 24EG104C52  
  
-| Item | Details |
+| | |
 |---|---|
 | **Student ID** | 10452 |
 | **Tool** | Makerchip |
@@ -20,7 +22,7 @@ My objective in this assignment is to design and simulate a personalized pipelin
  
 ## 2. Student ID and Operand Calculation
  
-For the Student ID **10452**, written as d₁d₂d₃d₄d₅:
+From my roll number **24EG104C52**, I considered the 5 digits **10452**, written as d₁d₂d₃d₄d₅:
  
 | d₁ | d₂ | d₃ | d₄ | d₅ |
 |:---:|:---:|:---:|:---:|:---:|
@@ -118,13 +120,21 @@ In TL-Verilog, a signal that is used in a later stage is automatically staged th
 ## 8. Complete TL-Verilog Source Code
  
 ```tlv
-// [Lines 1-9 of the Makerchip file go here]
+\m5_TLV_version 1d: tl-x.org
+\m5
+   
+   // ============================================
+   // Welcome, new visitors! Try the "Learn" menu.
+   // ============================================
+   
+   //use(m5-1.0)   /// uncomment to use M5 macro library.
+\SV
    // Macro providing required top-level module definition, random
    // stimulus support, and Verilator config.
    m5_makerchip_module   // (Expanded in Nav-TLV view.)
 \TLV
    // Connect SV inputs to TLV pipesignals.
- 
+   
 \TLV
    |calc
       // INPUT
