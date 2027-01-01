@@ -202,19 +202,19 @@ I entered the code in Makerchip, simulated it, and examined the pipeline diagram
  
 ### 10.1 Pipeline Diagram
  
-![Makerchip Pipeline Diagram](makerchip_diagram.png)
+![Makerchip Pipeline Diagram](ASSIGNMENT/makerchip_diagram.png)
  
 The diagram shows the `|calc` pipeline divided into `@0`, `@1`, `@2` and `@3`. `$A` and `$B` feed `$difference` in `@1`. `$difference_s2` and `$C_s2` appear in `@2`, and both feed `$Y` in `@3`. The valid chain runs along the bottom from `$valid_in` to `$valid_out`. The grey boxes show where signals are staged from one pipeline stage to the next.
  
 ### 10.2 Waveform
  
-![Makerchip Waveform](makerchip_waveform.png)
+![Makerchip Waveform](ASSIGNMENT/makerchip_waveform.png)
  
 The waveform displays values in hexadecimal. It shows `$A` = `a`, `$B` = `4`, `$C` = `34`, `$difference` = `6` and `$Y` = `138`. The valid signals go high one after another, and `$Y` takes its final value as `$valid_out` rises.
  
 ### 10.3 TL-Verilog Source Code
  
-![TL-Verilog Source Code](makerchip_source_code.png)
+![TL-Verilog Source Code](ASSIGNMENT/makerchip_source_code.png)
  
 The editor view shows my implementation, with the input stage at `@0` followed by subtraction, transfer and multiplication in `@1` to `@3`.
  
